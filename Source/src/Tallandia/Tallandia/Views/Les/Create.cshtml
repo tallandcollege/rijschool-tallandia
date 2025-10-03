@@ -1,0 +1,50 @@
+﻿@model Tallandia.Models.Les
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Les</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Datum" class="control-label"></label>
+                <input asp-for="Datum" class="form-control" />
+                <span asp-validation-for="Datum" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Tijd" class="control-label"></label>
+                <input asp-for="Tijd" class="form-control" />
+                <span asp-validation-for="Tijd" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LeerlingId" class="control-label"></label>
+                <select asp-for="LeerlingId" class ="form-control" asp-items="ViewBag.LeerlingId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="LeraarId" class="control-label"></label>
+                <select asp-for="LeraarId" class ="form-control" asp-items="ViewBag.LeraarId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="AutoId" class="control-label"></label>
+                <select asp-for="AutoId" class ="form-control" asp-items="ViewBag.AutoId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
